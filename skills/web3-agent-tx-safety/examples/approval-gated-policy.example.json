@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "mode": "approval-gated",
+  "allowedChainIds": [1],
+  "allowedContracts": [
+    {
+      "chainId": 1,
+      "address": "0x1111111111111111111111111111111111111111",
+      "allowedSelectors": ["0x12345678"]
+    }
+  ],
+  "limits": {
+    "maxNativeValueWei": "0",
+    "maxGasLimit": 300000
+  },
+  "controls": {
+    "requireSimulation": true,
+    "requireHumanApprovalForWrites": true
+  }
+}

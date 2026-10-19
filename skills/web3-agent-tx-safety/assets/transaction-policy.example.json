@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "mode": "read-only",
+  "allowedChainIds": [],
+  "allowedContracts": [],
+  "limits": {
+    "maxNativeValueWei": "0",
+    "maxGasLimit": 0
+  },
+  "controls": {
+    "requireSimulation": true,
+    "requireHumanApprovalForWrites": true
+  }
+}

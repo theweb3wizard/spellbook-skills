@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "check": "example-detector-fixture",
+        "impact": "Medium",
+        "confidence": "Medium",
+        "description": "Synthetic fixture only: inspect this path and establish whether the stated conditions can occur.",
+        "elements": [
+          {
+            "type": "function",
+            "name": "Example.withdraw(uint256)",
+            "source_mapping": {
+              "filename_relative": "src/Example.sol",
+              "lines": [12, 13, 14]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
