@@ -62,7 +62,6 @@ spellbook-skills/
 ├── scripts/                 # Repository validation
 ├── tests/                   # Dependency-free automated tests
 ├── docs/                    # Research notes, evaluation, installation
-├── website-integration/     # React section + scoped CSS + page copy
 └── .github/workflows/       # CI for package/helper checks
 ```
 
@@ -89,13 +88,11 @@ If using the Foundry example, follow its README to install Forge and `forge-std`
 
 ## Documentation
 
-- [Start here before publishing](START_HERE.md)
 - [Install and configure](docs/installation.md)
 - [Research and design decisions](docs/research-and-design.md)
 - [Evaluation plan](docs/evaluation-plan.md)
 - [Package validation results](docs/validation-results.md)
-- [Website page copy](website-integration/skills-page-copy.md)
-- [Website integration component](website-integration/SpellbookSkillsSection.tsx)
+- [Live Marketplace Directory](https://spellbook.theweb3wizard.xyz/skills)
 
 ## Contributing
 

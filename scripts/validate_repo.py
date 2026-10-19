@@ -76,7 +76,6 @@ def main() -> int:
     required_files = [
         "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md",
         "docs/installation.md", "docs/research-and-design.md", "docs/evaluation-plan.md",
-        "website-integration/SpellbookSkillsSection.tsx", "website-integration/spellbook-skills.css",
     ]
     for relative in required_files:
         if not (ROOT / relative).is_file():
