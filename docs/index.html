@@ -93,19 +93,19 @@
       <h2>Find your engineering workflow.</h2>
       <p class="section-intro">Each skill is a directory of focused instructions with supporting references or executable local helpers. Review the source before installing.</p>
       <div class="cards">
-        <article class="card"><p class="number">01 · RELEASE</p><h3>EVM Release Evidence</h3><p>Compare reviewed expected contract state against a specific snapshot. Missing evidence remains unverified.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/evm-release-evidence">Read release skill</a></article>
-        <article class="card"><p class="number">02 · TRIAGE</p><h3>EVM Transaction Failure Diagnoser</h3><p>Separate ABI, caller, value, state, gas, nonce and provider causes before proposing a fix.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/evm-tx-failure-diagnoser">Read diagnosis skill</a></article>
-        <article class="card"><p class="number">03 · TEST</p><h3>Foundry Invariant Scaffolder</h3><p>Build useful stateful properties and require a known defect to produce a counterexample.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/foundry-invariant-scaffold">Read invariant skill</a></article>
-        <article class="card"><p class="number">04 · BOUNDARY</p><h3>Web3 AI-Agent Transaction Safety</h3><p>Bind an exact transaction intent, policy, fee cap, simulation and expiring human approval.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/web3-agent-tx-safety">Read transaction safety skill</a></article>
-        <article class="card"><p class="number">05 · REVIEW</p><h3>Slither Finding Verifier</h3><p>Normalize analyzer output into an evidence checklist without declaring a finding proven.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/slither-finding-verifier">Read Slither skill</a></article>
-        <article class="card"><p class="number">06 · RELIABILITY</p><h3>RPC &amp; Event Reliability Hardener</h3><p>Design reliable event identity, reorg handling, replay and error-aware retry behavior.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/rpc-event-reliability">Read reliability skill</a></article>
+        <article class="card"><p class="number">01 · RELEASE</p><h3>EVM Release Evidence</h3><p>Compare reviewed expected contract state against a specific snapshot. Missing evidence remains unverified.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/main/skills/evm-release-evidence">Read release skill</a></article>
+        <article class="card"><p class="number">02 · TRIAGE</p><h3>EVM Transaction Failure Diagnoser</h3><p>Separate ABI, caller, value, state, gas, nonce and provider causes before proposing a fix.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/main/skills/evm-tx-failure-diagnoser">Read diagnosis skill</a></article>
+        <article class="card"><p class="number">03 · TEST</p><h3>Foundry Invariant Scaffolder</h3><p>Build useful stateful properties and require a known defect to produce a counterexample.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/main/skills/foundry-invariant-scaffold">Read invariant skill</a></article>
+        <article class="card"><p class="number">04 · BOUNDARY</p><h3>Web3 AI-Agent Transaction Safety</h3><p>Bind an exact transaction intent, policy, fee cap, simulation and expiring human approval.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/main/skills/web3-agent-tx-safety">Read transaction safety skill</a></article>
+        <article class="card"><p class="number">05 · REVIEW</p><h3>Slither Finding Verifier</h3><p>Normalize analyzer output into an evidence checklist without declaring a finding proven.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/main/skills/slither-finding-verifier">Read Slither skill</a></article>
+        <article class="card"><p class="number">06 · RELIABILITY</p><h3>RPC &amp; Event Reliability Hardener</h3><p>Design reliable event identity, reorg handling, replay and error-aware retry behavior.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/main/skills/rpc-event-reliability">Read reliability skill</a></article>
       </div>
     </section>
     <section id="try">
       <p class="eyebrow">No wallet · No API keys</p>
       <h2>Run a real deterministic checker.</h2>
-      <p class="section-intro">Clone the beta branch, then run the positive and deliberately wrong-owner fixtures with Python 3.11 or later. These are synthetic local inputs, not chain reads.</p>
-      <pre><code>git clone -b release/overnight-beta-20261229 \
+      <p class="section-intro">Clone the repository, then run the positive and deliberately wrong-owner fixtures with Python 3.11 or later. These are synthetic local inputs, not chain reads.</p>
+      <pre><code>git clone \
   https://github.com/theweb3wizard/spellbook-skills.git
 cd spellbook-skills/skills/evm-release-evidence
 python scripts/check_release.py check examples/reviewed-manifest.json examples/observed-match.json
@@ -116,8 +116,8 @@ python scripts/check_release.py check examples/reviewed-manifest.json examples/o
       <p class="eyebrow">Executed validation</p>
       <h2>Known-bug controls, not just green tests.</h2>
       <div class="two">
-        <div class="panel"><h3>Native Forge fixture</h3><p>Healthy fixture: 128 runs, 4,096 calls, no unexpected reverts. The deliberate accounting mutation failed with a minimized deposit counterexample.</p><a href="https://github.com/theweb3wizard/spellbook-skills/blob/release/overnight-beta-20261229/docs/native-tools.md">Reproduce native tests</a></div>
-        <div class="panel"><h3>Native Slither + offline gates</h3><p>The selected detector found exactly the deliberate unchecked-call control. The converter preserved UNVERIFIED status. Dependency-free suites covered 60 Python and 44 Node tests.</p><a href="https://github.com/theweb3wizard/spellbook-skills/blob/release/overnight-beta-20261229/docs/validation-results.md">Read evidence and limits</a></div>
+        <div class="panel"><h3>Native Forge fixture</h3><p>Healthy fixture: 128 runs, 4,096 calls, no unexpected reverts. The deliberate accounting mutation failed with a minimized deposit counterexample.</p><a href="https://github.com/theweb3wizard/spellbook-skills/blob/main/docs/native-tools.md">Reproduce native tests</a></div>
+        <div class="panel"><h3>Native Slither + offline gates</h3><p>The selected detector found exactly the deliberate unchecked-call control. The converter preserved UNVERIFIED status. Dependency-free suites covered 60 Python and 44 Node tests.</p><a href="https://github.com/theweb3wizard/spellbook-skills/blob/main/docs/validation-results.md">Read evidence and limits</a></div>
       </div>
       <p class="warning">Nothing in these skills proves production security, signs a transaction, authorizes a release, authenticates approvals, establishes canonical chain state or guarantees agent compliance.</p>
     </section>
