@@ -4,7 +4,7 @@ Spellbook follows the open Agent Skills directory format: each skill is a direct
 
 ## Recommended installation route
 
-Install from the public source or a reviewed local checkout. The beta adds a sixth skill; review a branch explicitly before installing it.
+Choose the public default branch for the original five skills or explicitly clone the public 0.2.0 beta review branch for its six skills. Until the beta is merged, the default repository shorthand cannot discover the new release evidence skill.
 
 ```bash
 # List detected skills before installing
@@ -17,7 +17,16 @@ npx skills add theweb3wizard/spellbook-skills --skill evm-tx-failure-diagnoser -
 npx skills add theweb3wizard/spellbook-skills --skill '*' -a claude-code
 ```
 
-For a reviewed beta checkout, use `npx skills add /absolute/path/to/spellbook-skills --list` and select a single skill. See the [official CLI repository](https://github.com/vercel-labs/skills) for source formats and flags. Exact executed installation evidence is in [validation results](validation-results.md), not a claim of model behavior. Do not execute a third-party skill automatically just because an installer lists it. A local checkout listing and copy into an isolated Codex project were verified with skills CLI 1.12.2; this also verified that the complete release-evidence fixture survives installation.
+For a reviewed beta checkout, use the public branch and pass its local path from your project root:
+
+```bash
+git clone -b release/overnight-beta-20261229 https://github.com/theweb3wizard/spellbook-skills.git
+# From your project root, use the actual absolute path to the reviewed checkout:
+npx skills add /absolute/path/to/spellbook-skills --list
+npx skills add /absolute/path/to/spellbook-skills --skill evm-release-evidence -a codex --copy
+```
+
+Install only the reviewed skill you need. A clean remote beta checkout was also successfully copied in full into an isolated Codex project; all six skills and 41 exact file matches were verified. See the [official CLI repository](https://github.com/vercel-labs/skills) for source formats and flags. Exact executed installation evidence is in [validation results](validation-results.md), not a claim of model behavior. Do not execute a third-party skill automatically just because an installer lists it. A local checkout listing and copy into an isolated Codex project were verified with skills CLI 1.12.2; this also verified that the complete release-evidence fixture survives installation.
 
 ## Manual installation
 

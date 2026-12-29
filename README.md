@@ -23,10 +23,10 @@ Spellbook is an open-source collection of six portable, evidence-first Agent Ski
 
 ## Try the release evidence checker in 30 seconds
 
-Clone or download this repository. Run the following with Python 3.11+; no API keys, wallet or paid service required.
+Clone the 0.2.0 beta branch explicitly while it is under review (the default branch still contains the original five skills). Run the following with Python 3.11+; no API keys, wallet or paid service required.
 
 ```bash
-git clone https://github.com/theweb3wizard/spellbook-skills.git
+git clone -b release/overnight-beta-20261229 https://github.com/theweb3wizard/spellbook-skills.git
 cd spellbook-skills
 python skills/evm-release-evidence/scripts/check_release.py check \
   skills/evm-release-evidence/examples/reviewed-manifest.json \
@@ -39,24 +39,26 @@ Exit code 0 means the supplied observations match reviewed expectations, **not**
 
 ## Install a skill in your coding agent
 
-Use the open [skills CLI](https://github.com/vercel-labs/skills), with a local reviewed checkout or GitHub source.
+Use the open [skills CLI](https://github.com/vercel-labs/skills) with one of two sources. For the existing default branch, list the available skills first and install one you reviewed. This path works for the original collection; it will not discover the new release evidence skill until the beta is merged.
 
 ```bash
 # Discover names first
 npx skills add theweb3wizard/spellbook-skills --list
 
 # Review the files, then install only the workflow you need
-npx skills add theweb3wizard/spellbook-skills --skill evm-release-evidence -a codex
-npx skills add theweb3wizard/spellbook-skills --skill evm-release-evidence -a claude-code
+npx skills add theweb3wizard/spellbook-skills --skill evm-tx-failure-diagnoser -a codex
+npx skills add theweb3wizard/spellbook-skills --skill evm-tx-failure-diagnoser -a claude-code
 ```
 
-**Reviewing the beta branch?** Clone it explicitly and pass the local path as the source rather than installing from a moving default branch:
+**Want the six-skill beta?** Clone the public review branch explicitly and pass the local path as the source. This is the verified path for all six skills:
 
 ```bash
 git clone -b release/overnight-beta-20261229 https://github.com/theweb3wizard/spellbook-skills.git
 # Run from your project's root; substitute the real reviewed checkout path.
 npx skills add /path/to/spellbook-skills --list
 npx skills add /path/to/spellbook-skills --skill evm-release-evidence -a codex --copy
+# Or select only the same reviewed skill for Claude Code:
+npx skills add /path/to/spellbook-skills --skill evm-release-evidence -a claude-code --copy
 ```
 
 Copy the entire chosen skill folder when installing manually. Examples and scripts are part of the workflow, not optional decorations. Project-level locations commonly include `.agents/skills/<name>/` and `.claude/skills/<name>/`; confirm your host version. For steps and safety guidance see [installation](docs/installation.md).

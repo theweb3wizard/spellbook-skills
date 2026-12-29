@@ -1,6 +1,6 @@
 # Validation evidence — 0.2.0-beta.1
 
-**Status:** package/helper, isolated install and native teaching fixture gates passed. This does not establish real-world agent behavior, production security, public site deployment, independent RPC verification or commercial demand.
+**Status:** package/helper, isolated remote install, native teaching fixture gates and static documentation browser checks passed. This does not establish real-world agent behavior, production security, public site deployment, independent RPC verification or commercial demand.
 
 ## Executed results
 
@@ -20,6 +20,8 @@ Environment: Linux; Python 3.12.16, Node 24.24.0; Foundry 1.11.0 and solc 0.8.24
 | Native Slither fixture | EXPECTED DETECTION | Analyzer returned successful JSON and exactly one unchecked-lowlevel finding on BrokenForwarder; no finding from that detector on SafeForwarder. |
 | Native JSON triage | PASS | Original analyzer JSON imported through actual Python CLI; finding kept UNVERIFIED. |
 | Vercel Skills CLI 1.12.2 local source | PASS | Listed all six skills; copied EVM Release Evidence into a clean Codex project skill directory, then ran the copied helper and its synthetic matching fixture successfully. |
+| Clean remote beta checkout + Skills CLI 1.12.2 | PASS | All six skills installed in a separate Codex project. 41 file-content SHA-256 matches; copied owner-drift fixture correctly blocked. |
+| Static documentation guide, Chromium 158 | PASS | The exact beta guide rendered at 1440×960 and 390×844 with no page errors or horizontal overflow. 18 links observed; mobile internal example anchor and expandable FAQ worked. Screenshots independently reviewed. This is local static-page QA, not hosting, indexing or a general browser/device guarantee. |
 
 See [native testing](native-tools.md) and [installation](installation.md) for reproducible steps. The healthy and deliberately broken contracts are teaching examples; tests are not proofs that arbitrary vaults are secure.
 
@@ -29,7 +31,7 @@ See [native testing](native-tools.md) and [installation](installation.md) for re
 - The intent predicate is not an authenticated approval service or durable atomic replay protection. A real integrating service must supply independently verified approval/simulation and perform atomic consumption at its signer.
 - No end-to-end hosted agent/model evaluation yet. CLI installation and passing helper tests do not demonstrate compliance by every agent.
 - No independent external developer pilot comparing value against other skills. The [evaluation plan](evaluation-plan.md) describes success and stop signals.
-- No actual web marketplace build, domain or search engine indexing verified in this branch. Repository documentation and llms.txt are discoverability artifacts, not search-ranking promises.
+- The standalone static guide passed local browser checks. No actual hosted web marketplace build, domain or search engine indexing verified in this branch. Repository documentation and llms.txt are discoverability artifacts, not search-ranking promises.
 - Verify any production deployment and native tool versions again against the actual application environment, pinned inputs and user authorization.
 
 A beta may be useful with clearly established boundaries; do not advertise comprehensive auditing, guaranteed correct outputs, established buyer demand or a production-ready signer based on these tests.
