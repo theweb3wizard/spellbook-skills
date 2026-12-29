@@ -4,7 +4,7 @@ Spellbook follows the open Agent Skills directory format: each skill is a direct
 
 ## Recommended installation route
 
-Choose the public default branch for the original five skills or explicitly clone the public 0.2.0 beta review branch for its six skills. Until the beta is merged, the default repository shorthand cannot discover the new release evidence skill.
+The public default branch now contains all six beta skills. Use the repository shorthand or review a local checkout before installing.
 
 ```bash
 # List detected skills before installing
@@ -13,14 +13,14 @@ npx skills add theweb3wizard/spellbook-skills --list
 # Install one skill for Claude Code
 npx skills add theweb3wizard/spellbook-skills --skill evm-tx-failure-diagnoser -a claude-code
 
-# Install all skills for Claude Code (check branch first)
+# Install all six skills for Claude Code (review them first)
 npx skills add theweb3wizard/spellbook-skills --skill '*' -a claude-code
 ```
 
-For a reviewed beta checkout, use the public branch and pass its local path from your project root:
+For a reviewed local checkout, clone the repository and pass its local path from your project root:
 
 ```bash
-git clone -b release/overnight-beta-20261229 https://github.com/theweb3wizard/spellbook-skills.git
+git clone https://github.com/theweb3wizard/spellbook-skills.git
 # From your project root, use the actual absolute path to the reviewed checkout:
 npx skills add /absolute/path/to/spellbook-skills --list
 npx skills add /absolute/path/to/spellbook-skills --skill evm-release-evidence -a codex --copy

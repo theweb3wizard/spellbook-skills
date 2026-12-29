@@ -8,7 +8,7 @@
 
 Spellbook is an open-source collection of six portable, evidence-first Agent Skills by [The Web3 Wizard](https://theweb3wizard.xyz/), an independent AI-native Web3 product studio. Use these skills with compatible coding agents such as Claude Code and Codex. They package repeatable domain workflows, deterministic helpers and local examples, without replacing your existing Foundry, Slither, Viem or application toolchain.
 
-**Status:** reviewable beta. The repository includes automated package/helper tests, native Solidity toolchain fixtures and independent local installation checks. These are not live-agent, production, paid-adoption or formal security-audit guarantees. See [validation evidence](docs/validation-results.md) for exact results.
+**Status:** public beta (0.2.0-beta.1). The repository includes automated package/helper tests, native Solidity toolchain fixtures and independent local installation checks. These are not live-agent, production, paid-adoption or formal security-audit guarantees. See [validation evidence](docs/validation-results.md) for exact results.
 
 ## Start with the problem you have
 
@@ -23,10 +23,10 @@ Spellbook is an open-source collection of six portable, evidence-first Agent Ski
 
 ## Try the release evidence checker in 30 seconds
 
-Clone the 0.2.0 beta branch explicitly while it is under review (the default branch still contains the original five skills). Run the following with Python 3.11+; no API keys, wallet or paid service required.
+Clone the public default branch, which contains all six skills. Run the following with Python 3.11+; no API keys, wallet or paid service required.
 
 ```bash
-git clone -b release/overnight-beta-20261229 https://github.com/theweb3wizard/spellbook-skills.git
+git clone https://github.com/theweb3wizard/spellbook-skills.git
 cd spellbook-skills
 python skills/evm-release-evidence/scripts/check_release.py check \
   skills/evm-release-evidence/examples/reviewed-manifest.json \
@@ -39,21 +39,21 @@ Exit code 0 means the supplied observations match reviewed expectations, **not**
 
 ## Install a skill in your coding agent
 
-Use the open [skills CLI](https://github.com/vercel-labs/skills) with one of two sources. For the existing default branch, list the available skills first and install one you reviewed. This path works for the original collection; it will not discover the new release evidence skill until the beta is merged.
+Use the open [skills CLI](https://github.com/vercel-labs/skills) with the public repository or a reviewed local checkout. List the six available skills first, then install only a workflow you have reviewed.
 
 ```bash
 # Discover names first
 npx skills add theweb3wizard/spellbook-skills --list
 
 # Review the files, then install only the workflow you need
-npx skills add theweb3wizard/spellbook-skills --skill evm-tx-failure-diagnoser -a codex
-npx skills add theweb3wizard/spellbook-skills --skill evm-tx-failure-diagnoser -a claude-code
+npx skills add theweb3wizard/spellbook-skills --skill evm-release-evidence -a codex
+npx skills add theweb3wizard/spellbook-skills --skill evm-release-evidence -a claude-code
 ```
 
-**Want the six-skill beta?** Clone the public review branch explicitly and pass the local path as the source. This is the verified path for all six skills:
+**Prefer a reviewed local checkout?** Clone the repository, inspect the chosen skill and pass the local path as the source:
 
 ```bash
-git clone -b release/overnight-beta-20261229 https://github.com/theweb3wizard/spellbook-skills.git
+git clone https://github.com/theweb3wizard/spellbook-skills.git
 # Run from your project's root; substitute the real reviewed checkout path.
 npx skills add /path/to/spellbook-skills --list
 npx skills add /path/to/spellbook-skills --skill evm-release-evidence -a codex --copy
