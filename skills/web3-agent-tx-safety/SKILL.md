@@ -4,7 +4,7 @@ description: Review or implement safety boundaries for AI agents that read block
 license: MIT
 metadata:
   author: The Web3 Wizard
-  version: "0.1.0"
+  version: "0.2.0-beta.1"
 ---
 
 # Web3 AI-Agent Transaction Safety
@@ -55,7 +55,7 @@ Write a small policy matrix before implementation. At minimum specify:
 - Simulation/preflight requirements.
 - Fail-closed behavior if policy, chain data, simulation, or approval is unavailable.
 
-Do not interpret an empty allowlist as “allow everything.” In this collection, empty chain/contract allowlists mean deny. Use the example policy in `assets/transaction-policy.example.json` and validate it with `scripts/validate_policy.py` before adapting it. The companion decision helper and [usage notes](assets/policy-gate-reference-notes.md) are an example policy predicate only; it is not a transaction signer, broadcast client, or complete authorization system.
+Do not interpret an empty allowlist as “allow everything.” In this collection, empty chain/contract allowlists mean deny. Use the example policy in `assets/transaction-policy.example.json` and validate it with `scripts/validate_policy.py` before adapting it. The companion decision helper and [usage notes](assets/policy-gate-reference-notes.md) are an example policy predicate only. For ordinary EIP-1559 calls, prefer the stricter [bound intent envelope reference](assets/intent-envelope-notes.md), which adds canonical request/policy binding, fee caps, expiration and mutation tests. Neither helper is a signer, broadcaster or complete authorization system.
 
 ### 3. Enforce policy outside model reasoning
 

@@ -41,15 +41,15 @@ def validate_policy(data: Any) -> list[str]:
     """
     policy = _object(data, "policy")
     _only_keys(policy, {"version", "mode", "allowedChainIds", "allowedContracts", "limits", "controls"}, "policy")
-    if policy["version"] != 1 or isinstance(policy["version"], bool):
+    if type(policy["version"]) is not int or policy["version"] != 1:
         raise PolicyError("version must be integer 1")
     mode = policy["mode"]
     if not isinstance(mode, str) or mode not in {"read-only", "approval-gated"}:
         raise PolicyError("mode must be 'read-only' or 'approval-gated'")
 
     chains = policy["allowedChainIds"]
-    if not isinstance(chains, list) or any(not isinstance(c, int) or isinstance(c, bool) or c <= 0 for c in chains):
-        raise PolicyError("allowedChainIds must be an array of positive integer chain IDs")
+    if not isinstance(chains, list) or any(not isinstance(c, int) or isinstance(c, bool) or not 1 <= c <= 9_007_199_254_740_991 for c in chains):
+        raise PolicyError("allowedChainIds must be an array of positive JavaScript-safe integer chain IDs")
     if len(chains) != len(set(chains)):
         raise PolicyError("allowedChainIds contains duplicates")
 

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spellbook Skills is an MIT-licensed collection of six evidence-first Agent Skills for EVM deployment verification, Web3 AI-agent transaction safety, Foundry testing, Slither triage, transaction diagnosis and event reliability.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spellbook Skills | Web3 engineering evidence">
+  <meta property="og:description" content="Six reusable open-source Agent Skills for Solidity and Web3 teams. Run deterministic helpers locally. No paid API required.">
+  <meta name="theme-color" content="#10151d">
+  <title>Spellbook Skills | EVM release evidence &amp; Web3 engineering workflows</title>
+  <link rel="icon" href="assets/spellbook-mark.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Spellbook Skills",
+    "description": "Six evidence-first Agent Skills for EVM release checks, transaction diagnosis, invariants, transaction intent safety, Slither findings and RPC reliability.",
+    "codeRepository": "https://github.com/theweb3wizard/spellbook-skills",
+    "license": "https://opensource.org/license/mit",
+    "programmingLanguage": ["Python", "JavaScript", "Solidity"],
+    "author": {"@type":"Organization","name":"The Web3 Wizard","url":"https://theweb3wizard.xyz/"},
+    "version": "0.2.0-beta.1"
+  }
+  </script>
+  <style>
+    :root { color-scheme:dark; --bg:#10151d; --panel:#151d27; --line:#33404e; --ink:#edf4f4; --muted:#bac6cf; --mint:#93e5c5; --gold:#f6d98e; }
+    * { box-sizing:border-box; } html {scroll-behavior:smooth}
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,sans-serif; color:var(--ink); background:var(--bg); }
+    a {color:var(--mint);text-underline-offset:.23em} a:focus-visible {outline:2px solid var(--gold);outline-offset:.35rem}
+    .wrap {width:min(1120px,calc(100% - 2.2rem));margin-inline:auto}
+    nav {display:flex;justify-content:space-between;align-items:center;gap:1rem; padding:1.2rem 0;border-bottom:1px solid var(--line)}
+    .brand {display:flex;gap:.7rem;align-items:center;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap} .brand img{width:2.7rem;height:2.7rem}
+    .navlinks {display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.9rem}
+    header {padding:4.5rem 0 3rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2.5rem;align-items:center}
+    .eyebrow {text-transform:uppercase;color:var(--mint);font-weight:700;letter-spacing:.12em;font-size:.75rem}
+    h1 {font-size:clamp(2.6rem,6vw,5.4rem);line-height:1.03;font-weight:650;letter-spacing:-.065em;margin:.8rem 0 1.1rem;max-width:12ch}
+    h1 em {font-style:normal;color:var(--mint)} h2 {font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 .9rem}
+    h3 {font-size:1.06rem;line-height:1.4;margin:0 0 .55rem}
+    .lead {font-size:1.14rem;color:var(--muted);max-width:55ch;margin-bottom:1.5rem}
+    .actions {display:flex;flex-wrap:wrap;gap:.8rem}
+    .btn {display:inline-block;background:var(--mint);color:#12241e;text-decoration:none;padding:.7rem 1rem;font-weight:700;border:1px solid var(--mint);border-radius:.5rem}
+    .btn.secondary {background:transparent;color:var(--ink);border-color:var(--line)}
+    .panel {background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.25rem;min-width:0;box-shadow:0 12px 50px #0004}
+    .panel-label {font-size:.78rem;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;margin:0 0 1.2rem}
+    .status {display:flex;gap:.5rem;align-items:center;color:var(--gold);font-weight:750;font-size:1.15rem}
+    .status::before {content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--gold)}
+    .rows {margin:1rem 0 0;padding:0;list-style:none}.rows li {display:flex;justify-content:space-between;gap:1rem;padding:.62rem 0;border-top:1px solid var(--line);font-size:.9rem}.pass {color:var(--mint)} .blocked {color:var(--gold)}
+    .small {font-size:.81rem;color:var(--muted);line-height:1.6}
+    section {padding:3.1rem 0;border-top:1px solid var(--line)}
+    .section-intro {color:var(--muted);max-width:64ch;margin:0 0 1.4rem}
+    .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .card {border:1px solid var(--line);border-radius:.8rem;padding:1.2rem;background:var(--panel);min-width:0}.card p {color:var(--muted);font-size:.92rem;margin:.65rem 0 1rem}
+    .number {font-size:.78rem;color:var(--mint);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+    pre {overflow:auto;background:#0b1118;border:1px solid var(--line);padding:1rem;border-radius:.6rem;font-size:.91rem;line-height:1.65;tab-size:2}
+    .two {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.warning {border-left:3px solid var(--gold);padding:.8rem 1rem;background:#2a271f;color:var(--ink)}
+    details {border-bottom:1px solid var(--line);padding:.85rem 0} summary {cursor:pointer;font-weight:650} details p {color:var(--muted);margin:.7rem 0 .1rem}
+    footer {padding:1.6rem 0 2rem;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+    @media(max-width:800px){header,.two{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:2.4rem 0}}
+    @media(max-width:490px){nav{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.wrap{width:calc(100% - 1.4rem)}.navlinks{gap:.9rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main navigation">
+    <a class="brand" href="https://github.com/theweb3wizard/spellbook-skills"><img src="assets/spellbook-mark.svg" alt=""> Spellbook Skills</a>
+    <div class="navlinks"><a href="#workflows">Workflows</a><a href="#try">Try locally</a><a href="#evidence">Evidence</a><a href="https://github.com/theweb3wizard/spellbook-skills">GitHub</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Open source · MIT · 0.2.0 beta</p>
+      <h1>Build on evidence, <em>not assumptions.</em></h1>
+      <p class="lead">Six portable Agent Skills for Web3 engineering. Verify release state, diagnose failures, strengthen transaction boundaries and test known defects with reproducible workflows.</p>
+      <div class="actions"><a class="btn" href="#try">Run the local example</a><a class="btn secondary" href="#workflows">Explore the skills</a></div>
+    </div>
+    <div class="panel" aria-label="Illustrative output from the known owner drift fixture">
+      <p class="panel-label">Synthetic release fixture · known-bug control</p>
+      <div class="status">Release report blocked</div>
+      <ul class="rows">
+        <li>Vault runtime bytecode <span class="pass">Pass</span></li>
+        <li>Vault owner <span class="blocked">Mismatch</span></li>
+        <li>Proxy implementation <span class="pass">Pass</span></li>
+        <li>Implementation bytecode <span class="pass">Pass</span></li>
+        <li>Deployment receipt <span class="pass">Pass</span></li>
+      </ul>
+      <p class="small">Expected checker output for the deliberately altered owner fixture. No live chain data or approval to deploy is implied.</p>
+    </div>
+  </header>
+  <main>
+    <section id="workflows">
+      <p class="eyebrow">The collection</p>
+      <h2>Find your engineering workflow.</h2>
+      <p class="section-intro">Each skill is a directory of focused instructions with supporting references or executable local helpers. Review the source before installing.</p>
+      <div class="cards">
+        <article class="card"><p class="number">01 · RELEASE</p><h3>EVM Release Evidence</h3><p>Compare reviewed expected contract state against a specific snapshot. Missing evidence remains unverified.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/evm-release-evidence">Read release skill</a></article>
+        <article class="card"><p class="number">02 · TRIAGE</p><h3>EVM Transaction Failure Diagnoser</h3><p>Separate ABI, caller, value, state, gas, nonce and provider causes before proposing a fix.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/evm-tx-failure-diagnoser">Read diagnosis skill</a></article>
+        <article class="card"><p class="number">03 · TEST</p><h3>Foundry Invariant Scaffolder</h3><p>Build useful stateful properties and require a known defect to produce a counterexample.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/foundry-invariant-scaffold">Read invariant skill</a></article>
+        <article class="card"><p class="number">04 · BOUNDARY</p><h3>Web3 AI-Agent Transaction Safety</h3><p>Bind an exact transaction intent, policy, fee cap, simulation and expiring human approval.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/web3-agent-tx-safety">Read transaction safety skill</a></article>
+        <article class="card"><p class="number">05 · REVIEW</p><h3>Slither Finding Verifier</h3><p>Normalize analyzer output into an evidence checklist without declaring a finding proven.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/slither-finding-verifier">Read Slither skill</a></article>
+        <article class="card"><p class="number">06 · RELIABILITY</p><h3>RPC &amp; Event Reliability Hardener</h3><p>Design reliable event identity, reorg handling, replay and error-aware retry behavior.</p><a href="https://github.com/theweb3wizard/spellbook-skills/tree/release/overnight-beta-20261229/skills/rpc-event-reliability">Read reliability skill</a></article>
+      </div>
+    </section>
+    <section id="try">
+      <p class="eyebrow">No wallet · No API keys</p>
+      <h2>Run a real deterministic checker.</h2>
+      <p class="section-intro">Clone the beta branch, then run the positive and deliberately wrong-owner fixtures with Python 3.11 or later. These are synthetic local inputs, not chain reads.</p>
+      <pre><code>git clone -b release/overnight-beta-20261229 \
+  https://github.com/theweb3wizard/spellbook-skills.git
+cd spellbook-skills/skills/evm-release-evidence
+python scripts/check_release.py check examples/reviewed-manifest.json examples/observed-match.json
+python scripts/check_release.py check examples/reviewed-manifest.json examples/observed-owner-drift.json</code></pre>
+      <p><strong class="pass">Exit 0:</strong> supplied observations match. <strong class="blocked">Exit 1:</strong> mismatch or missing evidence. <strong>Exit 2:</strong> invalid inputs. A consistent report does not authorize a release.</p>
+    </section>
+    <section id="evidence">
+      <p class="eyebrow">Executed validation</p>
+      <h2>Known-bug controls, not just green tests.</h2>
+      <div class="two">
+        <div class="panel"><h3>Native Forge fixture</h3><p>Healthy fixture: 128 runs, 4,096 calls, no unexpected reverts. The deliberate accounting mutation failed with a minimized deposit counterexample.</p><a href="https://github.com/theweb3wizard/spellbook-skills/blob/release/overnight-beta-20261229/docs/native-tools.md">Reproduce native tests</a></div>
+        <div class="panel"><h3>Native Slither + offline gates</h3><p>The selected detector found exactly the deliberate unchecked-call control. The converter preserved UNVERIFIED status. Dependency-free suites covered 60 Python and 44 Node tests.</p><a href="https://github.com/theweb3wizard/spellbook-skills/blob/release/overnight-beta-20261229/docs/validation-results.md">Read evidence and limits</a></div>
+      </div>
+      <p class="warning">Nothing in these skills proves production security, signs a transaction, authorizes a release, authenticates approvals, establishes canonical chain state or guarantees agent compliance.</p>
+    </section>
+    <section>
+      <p class="eyebrow">FAQ</p><h2>Understand the boundaries.</h2>
+      <details><summary>Is Spellbook free?</summary><p>Yes. Original skills, examples and helpers are MIT-licensed. Core checks run offline; optional providers and external tools may have their own terms.</p></details>
+      <details><summary>Where can I use the skills?</summary><p>The open Agent Skills format is supported by compatible hosts. The package has been listed and copied into an isolated Codex project using the Skills CLI; individual agent behavior is not yet independently validated.</p></details>
+      <details><summary>Is an EVM Release Evidence report an audit?</summary><p>No. It compares a reviewed manifest with supplied observations. The actual collector, provenance and production release judgment need independent review.</p></details>
+      <details><summary>Can I contribute a failure or missing case?</summary><p>Yes. Submit a sanitized fixture, versions, reproduction steps and tests to the GitHub repository. Do not publish private keys, endpoint tokens or details of live-protocol vulnerabilities.</p></details>
+    </section>
+  </main>
+  <footer>Built by <a href="https://theweb3wizard.xyz/">The Web3 Wizard</a> · <a href="https://github.com/theweb3wizard/spellbook-skills">MIT source</a> · <a href="https://www.theweb3wizard.xyz/start">Engineering inquiries</a></footer>
+</div>
+</body>
+</html>

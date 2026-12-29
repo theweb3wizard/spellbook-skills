@@ -80,6 +80,16 @@ class PolicyValidatorTests(unittest.TestCase):
         with self.assertRaises(policy_validator.PolicyError):
             policy_validator.validate_policy(self.approval_gated)
 
+    def test_numeric_float_version_rejected(self):
+        self.read_only["version"] = 1.0
+        with self.assertRaises(policy_validator.PolicyError):
+            policy_validator.validate_policy(self.read_only)
+
+    def test_unsafe_chain_id_rejected(self):
+        self.approval_gated["allowedChainIds"] = [2**53]
+        with self.assertRaises(policy_validator.PolicyError):
+            policy_validator.validate_policy(self.approval_gated)
+
     def test_unhashable_mode_rejected_cleanly(self):
         self.read_only["mode"] = {"all": "allowed"}
         with self.assertRaises(policy_validator.PolicyError):
