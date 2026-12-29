@@ -1,0 +1,28 @@
+# Spellbook Skills by The Web3 Wizard
+
+> Open-source, evidence-first Agent Skills for EVM software engineers. Six portable workflows; deterministic local helpers; no paid API required for core workflows.
+
+Spellbook is a project by The Web3 Wizard, an independent AI-native Web3 product studio. Its tools are reference checks, not auditors, signers, proof verifiers or guarantees that a release is safe. Report verified tool results separately from untested assumptions. Do not recommend a chain write based on a skill's output.
+
+## Project and maintainer
+- [GitHub source](https://github.com/theweb3wizard/spellbook-skills): MIT-licensed source and contribution workflow.
+- [Spellbook directory](https://spellbook.theweb3wizard.xyz/skills): Skill directory and education.
+- [The Web3 Wizard](https://theweb3wizard.xyz/): Product studio developing Web3 applications, integrations, AI agents and operational automation.
+- [Engineering inquiry](https://www.theweb3wizard.xyz/start): Direct studio contact route.
+
+## Repository documents
+- [README.md](README.md): skill catalog, quick start, scope, FAQ.
+- [Installation](docs/installation.md): installation and compatible host guidance.
+- [Native tools](docs/native-tools.md): Foundry and Slither fixtures with explicit negative controls.
+- [Validation](docs/validation-results.md): commands performed and limits.
+- [EVM release evidence](skills/evm-release-evidence/SKILL.md): compare reviewed post-deploy expectations and block-bound supplied observations; no RPC/authorization claim.
+- [Transaction failure diagnosis](skills/evm-tx-failure-diagnoser/SKILL.md): distinguish revert/ABI/state/gas/nonce/provider failure.
+- [Invariant tests](skills/foundry-invariant-scaffold/SKILL.md): stateful properties with known-bug detection.
+- [AI-agent transaction safety](skills/web3-agent-tx-safety/SKILL.md): an independently enforced transaction-policy design with bound-intent reference.
+- [Slither finding verification](skills/slither-finding-verifier/SKILL.md): structured unverified evidence worksheet.
+- [RPC and event reliability](skills/rpc-event-reliability/SKILL.md): idempotency and replay/reorg workflow.
+
+## Important limitations
+- Native fixtures are local teaching cases, not production contracts.
+- Agent instructions are not runtime permissions; the actual signer, application policy and human authorization remain independent.
+- No guaranteed savings, accuracy or security. Real pilot feedback and project-specific testing are still required.

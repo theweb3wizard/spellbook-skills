@@ -18,7 +18,7 @@ Thanks for helping make Spellbook useful for real Web3 developers.
    node --test tests/*.test.mjs
    ```
 
-8. For Foundry changes, run the example's `forge test` in an environment with Forge and `forge-std` installed and include the version/output in the PR. For Slither-related changes, include the version and a minimized fixture or sanitized JSON output.
+8. For Foundry changes, run the example's `forge test` in an environment with Forge and `forge-std` installed and include the version/output in the PR. For Slither-related changes, include the version and a minimized fixture or sanitized JSON output. For native tests see [the guide](docs/native-tools.md); negative controls must fail for the specified reason, not compilation/setup failure.
 
 ## Style
 
@@ -30,4 +30,4 @@ Thanks for helping make Spellbook useful for real Web3 developers.
 
 ## Scope control
 
-The first collection targets five workflows: EVM transaction diagnosis, Foundry invariant scaffolding, Web3 AI-agent transaction safety, Slither finding verification, and RPC/event reliability. Discuss broader features before adding them; this repository is intentionally not an all-in-one Web3 agent.
+This collection targets six workflows: EVM release evidence, EVM transaction diagnosis, Foundry invariant scaffolding, Web3 AI-agent transaction safety, Slither finding verification, and RPC/event reliability. Discuss broader features before adding them; this repository is intentionally not an all-in-one Web3 agent.

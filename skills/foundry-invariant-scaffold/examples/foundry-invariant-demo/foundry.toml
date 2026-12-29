@@ -10,3 +10,6 @@ libs = ["lib"]
 runs = 128
 depth = 32
 fail_on_revert = false
+
+[profile.negative]
+test = "test-negative"

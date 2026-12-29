@@ -14,6 +14,7 @@ EXPECTED_SKILLS = {
     "web3-agent-tx-safety",
     "slither-finding-verifier",
     "rpc-event-reliability",
+    "evm-release-evidence",
 }
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -60,7 +61,7 @@ def main() -> int:
 
         name = fields.get("name", "")
         desc = fields.get("description", "")
-        if not NAME_RE.fullmatch(name):
+        if not NAME_RE.fullmatch(name) or len(name) > 64:
             errors.append(f"{skill_file.relative_to(ROOT)}: invalid name {name!r}")
         if name != skill_dir.name:
             errors.append(f"{skill_file.relative_to(ROOT)}: frontmatter name must match folder name")
@@ -76,6 +77,7 @@ def main() -> int:
     required_files = [
         "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md",
         "docs/installation.md", "docs/research-and-design.md", "docs/evaluation-plan.md",
+        "docs/validation-results.md", "llms.txt",
     ]
     for relative in required_files:
         if not (ROOT / relative).is_file():
@@ -115,7 +117,7 @@ def main() -> int:
 
     print("Spellbook repository validation PASSED")
     print(f"- {len(found)} skill folders have valid basic frontmatter and substantial instructions")
-    print("- release documentation and website integration files are present")
+    print("- release documentation and agent-discovery information are present")
     print("Note: this is a package-structure check, not proof that host agents behave correctly.")
     return 0
 

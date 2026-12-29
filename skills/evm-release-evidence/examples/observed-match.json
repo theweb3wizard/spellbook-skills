@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "manifestSha256": "8afcd81ae80a110f65b50529622c823a07b7730b69976e09ea3f39a26e9c3eb4",
+  "chainId": 31337,
+  "snapshot": {
+    "number": "105",
+    "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "observations": [
+    {
+      "id": "vault-code",
+      "kind": "code-hash",
+      "target": "0x1111111111111111111111111111111111111111",
+      "state": "observed",
+      "snapshotBlockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "vault-owner",
+      "kind": "call-word",
+      "target": "0x1111111111111111111111111111111111111111",
+      "from": "0x3333333333333333333333333333333333333333",
+      "calldata": "0x8da5cb5b",
+      "state": "observed",
+      "snapshotBlockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "0x0000000000000000000000002222222222222222222222222222222222222222"
+    },
+    {
+      "id": "proxy-implementation",
+      "kind": "storage-word",
+      "target": "0x1111111111111111111111111111111111111111",
+      "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "state": "observed",
+      "snapshotBlockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "0x0000000000000000000000004444444444444444444444444444444444444444"
+    },
+    {
+      "id": "implementation-code",
+      "kind": "code-hash",
+      "target": "0x4444444444444444444444444444444444444444",
+      "state": "observed",
+      "snapshotBlockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "0x2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "id": "deployment-receipt",
+      "kind": "receipt-status",
+      "txHash": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "state": "observed",
+      "snapshotBlockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "0x1",
+      "receiptBlockNumber": "102",
+      "receiptBlockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

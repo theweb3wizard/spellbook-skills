@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" role="img" aria-label="Spellbook mark">
+  <rect width="80" height="80" rx="18" fill="#161d27"/>
+  <path d="M18 23h17l5 5 5-5h17v30H46l-6 5-6-5H18z" fill="none" stroke="#93e5c5" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m28 38 6 5-6 5m15 0h10M40 28v15M21 59h12l7 5 7-5h12" fill="none" stroke="#93e5c5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="15" r="2.5" fill="#f6d98e"/>
+</svg>

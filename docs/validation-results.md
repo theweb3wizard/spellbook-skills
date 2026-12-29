@@ -1,33 +1,35 @@
-# Validation results for the Spellbook Skills release candidate
+# Validation evidence — 0.2.0-beta.1
 
-**Status:** local package/helper checks pass. This is not a claim of full native toolchain, live-agent, production, security-audit, or on-chain validation.
+**Status:** package/helper, isolated install and native teaching fixture gates passed. This does not establish real-world agent behavior, production security, public site deployment, independent RPC verification or commercial demand.
 
-## Checks performed in the package-building environment
+## Executed results
 
-| Check | Result | Scope / caveat |
+Environment: Linux; Python 3.12.16, Node 24.24.0; Foundry 1.11.0 and solc 0.8.24 verified against official release digests; Slither 0.11.6; forge-std commit 77041d2ce690e692d6e03cc812b57d1ddaa4d505.
+
+| Check | Observed result | Scope |
 |---|---|---|
-| `python scripts/validate_repo.py` | PASS | Five expected skill folders, basic metadata/content checks, required files and local Markdown links. This checks packaging, not actual agent behavior. |
-| `python -m unittest discover -s tests -p 'test_*.py' -v` | PASS — 23 tests | Policy JSON validation, Slither JSON parsing, malformed/unrecognized schema handling, Markdown escaping and website/package checks. |
-| `node --test tests/*.test.mjs` | PASS — 21 tests | Transaction policy decision helper and event occurrence identity edge cases. |
-| Read-only policy example validation | PASS | Validated configuration shape; does not prove that a consuming application enforces it. |
-| Approval-gated policy example validation | PASS | Validated configuration shape; signer/broadcast boundary was not tested. |
-| TypeScript syntax/type check for website section | PASS with temporary minimal React/JSX/CSS type stub | Confirms the TSX parses and basic types pass; this is not a compile against the live site's exact dependencies or framework configuration. |
-| GitHub repository validator's local Markdown-link check | PASS | Verifies relative local Markdown links. It does not guarantee that remote URLs stay available. |
+| python scripts/validate_repo.py | PASS | 6 folders, frontmatter, expected docs and local Markdown links. Not agent behavior. |
+| python -m unittest discover -s tests -p 'test_*.py' -v | PASS — 60 tests | Existing policy and parser checks plus 38 release-evidence tests including malformed inputs, chain/snapshot/request mismatches, ownership drift and limits. |
+| node --test tests/*.test.mjs | PASS — 44 tests | Existing policy and RPC identity checks plus 23 exact-intent cases including sender/nonce/calldata changes, expired/consumed approvals, swapped simulation, unsupported transaction type and fee limits. |
+| Release evidence checker, matching fixture | Exit 0; 5 pass | Synthetic inputs; no state was retrieved from a chain. |
+| Release evidence checker, owner drift fixture | Exit 1; 4 pass, 1 fail | Known-defect fixture. |
+| Release evidence checker, incomplete fixture | Exit 1; 4 pass, 1 unverified | A missing implementation slot never passes. |
+| python scripts/test_native.py with explicit tool paths | PASS | All four native gates below. |
+| Forge healthy fixture | PASS | 128 runs; 4,096 calls; no unexpected reverts. Two named invariant properties passed in one Forge campaign. |
+| Forge deliberate accounting mutation | EXPECTED FAIL | Foundry exit 1, named invariant fails on one minimized deposit action. Wrapper treats only this expected failure as successful detector behavior. |
+| Native Slither fixture | EXPECTED DETECTION | Analyzer returned successful JSON and exactly one unchecked-lowlevel finding on BrokenForwarder; no finding from that detector on SafeForwarder. |
+| Native JSON triage | PASS | Original analyzer JSON imported through actual Python CLI; finding kept UNVERIFIED. |
+| Vercel Skills CLI 1.12.2 local source | PASS | Listed all six skills; copied EVM Release Evidence into a clean Codex project skill directory, then ran the copied helper and its synthetic matching fixture successfully. |
 
-## Checks not performed
+See [native testing](native-tools.md) and [installation](installation.md) for reproducible steps. The healthy and deliberately broken contracts are teaching examples; tests are not proofs that arbitrary vaults are secure.
 
-- **Foundry / Forge compile and invariant run:** not executed because `forge` is not installed in this environment. Install Foundry and the example's `forge-std` dependency, then run `forge test` from `skills/foundry-invariant-scaffold/examples/foundry-invariant-demo/`.
-- **Live Slither scan:** not executed because `slither` is not installed. The JSON-to-triage converter was tested with a checked-in representative fixture, including malformed input and untrusted Markdown content; that is not a live analyzer test.
-- **Claude Code / Codex / other hosted coding-agent end-to-end evaluation:** not executed. The host agents and their runtime context were not available here. Run the evaluation plan using actual supported agent versions before claiming agent-level effectiveness.
-- **On-chain / live RPC tests:** not run. No transaction was broadcast and no production RPC was queried.
-- **Website production build/deployment:** not run. The React section was type-checked with a minimal type stub, and a static HTML preview is included, but the live website repository/build pipeline was not available.
-- **Public installation:** not tested against the final GitHub repository because the repository has not yet been published and the GitHub owner is not known here.
+## Remaining release gates
 
-## Release gate before making strong public claims
+- No actual signed or submitted transaction, live-chain state, external provider reliability or independent live RPC observation workflow evaluated.
+- The intent predicate is not an authenticated approval service or durable atomic replay protection. A real integrating service must supply independently verified approval/simulation and perform atomic consumption at its signer.
+- No end-to-end hosted agent/model evaluation yet. CLI installation and passing helper tests do not demonstrate compliance by every agent.
+- No independent external developer pilot comparing value against other skills. The [evaluation plan](evaluation-plan.md) describes success and stop signals.
+- No actual web marketplace build, domain or search engine indexing verified in this branch. Repository documentation and llms.txt are discoverability artifacts, not search-ranking promises.
+- Verify any production deployment and native tool versions again against the actual application environment, pinned inputs and user authorization.
 
-1. Run Forge compilation and invariants on the included demo, then test on at least one more representative project with a known-bug control.
-2. Run Slither on a version-pinned local sample and compare the triage output against the current Trail of Bits `fp-check` workflow. Keep or promote this skill only if there is a documented practical distinction.
-3. Test the agent safety examples at the actual signer/broadcast boundary; a helper predicate and tests are not a complete wallet security solution.
-4. Inject provider failures, duplicate events, crashes and reorg scenarios into a small event-pipeline fixture before claiming reliability improvements.
-5. Recruit external developers to install and use the skills; record tool/model versions, input, changed files, command outputs, expected vs observed outcomes, and human review.
-6. Test the public install command and website links after creating the actual GitHub repository and integrating the website component.
+A beta may be useful with clearly established boundaries; do not advertise comprehensive auditing, guaranteed correct outputs, established buyer demand or a production-ready signer based on these tests.

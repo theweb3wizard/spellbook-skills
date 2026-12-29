@@ -1,4 +1,4 @@
-# Evaluation plan for the first five Spellbook skills
+# Evaluation plan for the six Spellbook skills
 
 Use this plan before and after release. It is designed to prove usefulness rather than maximize GitHub stars.
 
@@ -17,6 +17,10 @@ For each skill, maintain a test record containing:
 Do not publish claims such as “fixed,” “caught,” “passed,” or “secure” without recording the supporting execution evidence.
 
 ## 2. Minimum evaluation scenarios
+
+### EVM Release Evidence
+
+Use a matching synthetic release record, owner drift, implementation slot absence, mixed chain/block/calldata/sender, malformed and duplicate JSON, stale snapshot, receipt failure and insufficient confirmation depth. Confirm each result and exit code. In a separate user-authorized read-only setting, test independently recorded observations and a tampered manifest. The tool proves only consistency of supplied data, not canonicality, finality or complete release readiness.
 
 ### EVM Transaction Failure Diagnoser
 

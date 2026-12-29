@@ -1,6 +1,6 @@
 # Research notes and design rationale
 
-This document explains why the first Spellbook collection focuses on five workflows. It separates public-source evidence from product strategy and from hypotheses that still need user validation.
+This document explains why the beta Spellbook collection focuses on six workflows. It separates public-source evidence from product strategy and from hypotheses that still need user validation.
 
 ## What the public evidence supports
 
@@ -24,7 +24,7 @@ Trail of Bits' [`fp-check` skill](https://github.com/trailofbits/skills/blob/mai
 
 ### Upgrade-safety and common security workflows already have credible alternatives
 
-OpenZeppelin's [`upgrade-solidity-contracts` skill](https://github.com/OpenZeppelin/openzeppelin-skills/blob/main/skills/upgrade-solidity-contracts/SKILL.md) covers proxy patterns, initializer rules and storage-layout concerns. That is one reason the initial collection doesn't launch a generic upgrade checker or generic vulnerability scanner.
+OpenZeppelin's [`upgrade-solidity-contracts` skill](https://github.com/OpenZeppelin/openzeppelin-skills/blob/main/skills/upgrade-solidity-contracts/SKILL.md) covers proxy patterns, initializer rules and storage-layout concerns. The beta's release evidence workflow is intentionally narrower: it checks explicitly reviewed post-deployment expectations against supplied snapshot-bound values, using [EIP-1898](https://eips.ethereum.org/EIPS/eip-1898) for collection guidance and architecture-specific checks such as [EIP-1967](https://eips.ethereum.org/EIPS/eip-1967). It does not claim comprehensive upgrade safety, on-chain proofs or a new deployment platform. Its differentiator is a portable reviewed handoff and deterministic failure conditions, which still need external developer validation.
 
 ### RPC fallback exists, but reliability needs a complete data-processing design
 
@@ -32,10 +32,11 @@ Viem's [fallback transport documentation](https://viem.sh/docs/clients/transport
 
 **Product implication:** the RPC skill guides the whole workflow and test plan. It should not merely wrap a library call or indiscriminately retry all errors.
 
-## The five skills and what remains unproven
+## The six skills and what remains unproven
 
 | Skill | Evidence-backed problem | Strategic hypothesis still to validate |
 |---|---|---|
+| EVM Release Evidence | Deployment and upgrade verification require independent observations and correct snapshot identity | Reviewed portable manifest + deterministic CI comparison helps engineers avoid false certainty and repeated release handoff work |
 | EVM Transaction Failure Diagnoser | Debugging is a recurring pain point; existing transaction/trace tools can provide evidence | Developers prefer a packaged agent workflow over generic prompting plus current docs/tools |
 | Foundry Invariant Test Scaffolder | Foundry is broadly used in survey respondents; stateful invariant test setup is nontrivial | Generated handlers/properties improve meaningful testing vs existing property-testing skills |
 | Web3 AI-Agent Transaction Safety | Unsafe authority boundaries are a serious design risk whenever an agent can influence writes | Enough teams are building such systems now to drive near-term installs/leads |

@@ -6,7 +6,7 @@ contract TinyVault {
     mapping(address => uint256) public balanceOf;
     uint256 public totalAccounted;
 
-    function deposit() external payable {
+    function deposit() external payable virtual {
         require(msg.value > 0, "zero deposit");
         balanceOf[msg.sender] += msg.value;
         totalAccounted += msg.value;
